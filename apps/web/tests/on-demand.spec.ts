@@ -14,7 +14,7 @@ const op = { address: record, operator: 'bootstrap', worker, feeBps: 30, stakedU
   lastHeartbeat:0, observedSlot:0, status:'Offline', eligible:false, endpoint:'https://hurri.cash/mainnet-worker' };
 const list: Directory = {
   genesis: pin.genesis, stakingMode:'bootstrap', bootstrapOperator:op.operator, registry:'registry',
-  mint:null,tokenProgram:null,decimals:0,requiredStake:2000,reserveLamports:'50000000',heartbeatSeconds:120,
+  mint:null,tokenProgram:null,decimals:null,requiredStake:'0',requiredStakeBaseUnits:'0',activationSupplyBaseUnits:null,reserveLamports:'50000000',heartbeatSeconds:120,
   minFeeBps:25,maxFeeBps:35, operators:[op],
 };
 const signal = new AbortController().signal;
@@ -124,11 +124,12 @@ test('a fresh bootstrap record still requires a signed, bounded response on Main
 
 test('after mint activation only a qualified operator can answer the signed challenge', async () => {
   const launchedPin = { ...pin, registry: { ...pin.registry, authority: op.operator } };
-  const funded = { ...op, stakedUnits: '2000000000' };
+  const funded = { ...op, stakedUnits: '5000000000000' };
   const publicOp = { ...funded, operator: 'external', address: worker, endpoint: 'https://independent.example/worker',
     status: 'Available', eligible: true };
   const required: Directory = { ...list, bootstrapOperator: null, stakingMode: 'required',
     decimals: 6, tokenProgram: 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb', mint: worker,
+    activationSupplyBaseUnits:'1000000000000000', requiredStakeBaseUnits:'5000000000000', requiredStake:'5000000',
     operators: [publicOp, funded] };
   const hosts: string[] = [];
   globalThis.fetch = async input => {
@@ -143,7 +144,7 @@ test('after mint activation only a qualified operator can answer the signed chal
   expect(visible.operators[0].status).toBe('Check on selection');
   expect(mayCheckWorker(visible, visible.operators[0])).toBe(true);
   expect(visible.operators[1].eligible).toBe(true);
-  const low = { ...required, operators: [{ ...funded, stakedUnits: '1999999999' }] };
+  const low = { ...required, operators: [{ ...funded, stakedUnits: '4999999999999' }] };
   await expect(checkedClassicQuote({ directory: async () => low }, '1', record, launchedPin, signal)).rejects.toThrow();
   expect(hosts).toEqual(['hurri.cash']);
   const selected = { ...required, operators: [{ ...publicOp, address: record }] };

@@ -9,7 +9,7 @@ for (const amount of denominations) test('offline note round trip for ' + amount
     denominations.map(id => id + ' SOL'),
   );
   await expect(page.getByRole('link', { name: 'Download the CLI' })).toHaveAttribute(
-    'href', 'https://hurri.cash/downloads/hurricash-cli-0.10.0.tgz',
+    'href', 'https://hurri.cash/downloads/hurricash-cli-0.11.0.tgz',
   );
   await page.getByRole('button', { name: amount + ' SOL', exact: true }).click();
   await page.getByRole('button', { name: 'Create withdrawal note' }).click();

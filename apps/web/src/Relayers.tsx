@@ -17,7 +17,6 @@ import { api, activeEndpoint, nodeAt, pollAfterRead } from './connection';
 import { RpcConnection } from './RpcConnection';
 
 import { assertClassicRelease } from '@hurricash/classic/chain';
-import { minimumStakeTokens } from '@hurricash/classic/policy';
 import { release } from './classic-release';
 import { checkRegistration, registrationEndpoint } from '@hurricash/classic/registration';
 import { classicDirectory } from './relayer-health';
@@ -34,7 +33,7 @@ export function Relayers() {
     [cfg, setCfg] = useState<ChainConfig | null>(null),
     [loadError, setLoadError] = useState('');
   const [action, setAction] = useState<Action>('Stake'),
-    [amount, setAmount] = useState(String(minimumStakeTokens)),
+    [amount, setAmount] = useState(''),
     [worker, setWorker] = useState(''),
     [endpoint, setEndpoint] = useState(''),
     [bps, setBps] = useState(30);
@@ -80,7 +79,8 @@ export function Relayers() {
     };
   }, [revision]);
   useEffect(() => {
-    setAmount(String(minimumStakeTokens));
+    const remaining = BigInt(list?.requiredStakeBaseUnits ?? 0) - BigInt(own?.stakedUnits ?? 0);
+    setAmount(remaining > 0n ? formatUnits(remaining, list!.decimals!) : '');
     setError('');
     setWorker(own?.worker ?? '');
     setEndpoint(own?.endpoint ?? '');
@@ -93,6 +93,9 @@ export function Relayers() {
     own?.endpoint,
     session.account?.address,
     list?.stakingMode,
+    list?.requiredStakeBaseUnits,
+    list?.decimals,
+    own?.stakedUnits,
   ]);
   async function send(e: FormEvent) {
     e.preventDefault();
@@ -110,7 +113,8 @@ export function Relayers() {
       if (
         fresh.genesis !== list.genesis ||
         fresh.tokenProgram !== list.tokenProgram || fresh.decimals !== list.decimals ||
-        fresh.requiredStake !== list.requiredStake || fresh.reserveLamports !== list.reserveLamports ||
+        fresh.activationSupplyBaseUnits !== list.activationSupplyBaseUnits ||
+        fresh.requiredStakeBaseUnits !== list.requiredStakeBaseUnits || fresh.reserveLamports !== list.reserveLamports ||
         fresh.registry !== list.registry ||
         fresh.stakingMode !== list.stakingMode ||
         fresh.mint !== list.mint ||
@@ -136,9 +140,9 @@ export function Relayers() {
       if (
         action === 'Stake' &&
         BigInt(own?.stakedUnits ?? 0) + qty <
-          BigInt(list.requiredStake) * 10n ** BigInt(list.decimals!)
+          BigInt(list.requiredStakeBaseUnits)
       )
-        throw new Error('The escrow must hold at least 2,000 HURRI after staking.');
+        throw new Error('The escrow must hold at least ' + list.requiredStake + ' HURRI after staking.');
       if (action === 'Unstake' && qty > BigInt(own?.stakedUnits ?? 0))
         throw new Error('This amount exceeds your escrow balance.');
       if (action !== 'Unstake') registrationEndpoint(endpoint);
@@ -252,11 +256,23 @@ export function Relayers() {
               Become a relayer<span>.</span>
             </h2>
             <p>
-              {list?.stakingMode === 'bootstrap'
-                ? 'The designated launch operator runs the relayer before mint activation. Public registration opens when HURRI staking starts.'
-                : 'Stake 2,000 HURRI, fund a dedicated worker wallet with SOL, and keep an HTTPS endpoint and Solana RPC online around the clock.'}
+              {publicMode
+                ? 'Fund a dedicated worker wallet with SOL and keep your HTTPS endpoint and Solana RPC online around the clock.'
+                : list?.stakingMode === 'bootstrap'
+                  ? 'Only the designated operator can register until HURRI staking opens.'
+                  : 'Checking registration on Solana Mainnet.'}
             </p>
             <dl className="pool-spec">
+              <div>
+                <dt>Public stake per relayer</dt>
+                <dd>{publicMode ? list.requiredStake + ' HURRI' : '0.5% of total supply at activation'}</dd>
+              </div>
+              {publicMode && (
+                <div>
+                  <dt>Supply at activation</dt>
+                  <dd>{formatUnits(BigInt(list.activationSupplyBaseUnits!), list.decimals!)} HURRI</dd>
+                </div>
+              )}
               {list?.stakingMode === 'bootstrap' && (
                 <div>
                   <dt>Launch operator</dt>
@@ -384,7 +400,7 @@ export function Relayers() {
                   )}
                   {action === 'Unstake' && (
                     <p>
-                      The tokens return to your wallet. A balance below 2,000 HURRI takes the worker
+                      The tokens return to your wallet. A balance below {list?.requiredStake} HURRI takes the worker
                       out of withdrawal selection.
                     </p>
                   )}

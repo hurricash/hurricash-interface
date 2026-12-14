@@ -58,7 +58,7 @@ test('a mobile documentation deep link opens directly and navigates without relo
   await expect(page.locator('#proof-lifetime')).toBeInViewport();
   await page.getByRole('combobox', { name: 'Page', exact: true }).selectOption('cli');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hurricash CLI');
-  await expect(page.locator('#article')).toContainText('hurricash-cli-0.10.0.tgz');
+  await expect(page.locator('#article')).toContainText('hurricash-cli-0.11.0.tgz');
   await page.getByRole('link', { name: 'Open Hurricash', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Private transactions.', level: 1 }),

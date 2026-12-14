@@ -31,7 +31,7 @@ import { poolPriorityFeeLamports, signatureFeeLamports } from './pool-fees';
 import { assertReviewedQuote } from '@hurricash/classic/availability';
 import { assertCurrentProof, proofLifetimeSlots } from '@hurricash/classic/policy';
 
-const cliDownload = 'https://hurri.cash/downloads/hurricash-cli-0.10.0.tgz';
+const cliDownload = 'https://hurri.cash/downloads/hurricash-cli-0.11.0.tgz';
 
 function saveNote(text: string) {
   const url = URL.createObjectURL(new Blob([text, '\n'], { type: 'text/plain' }));
