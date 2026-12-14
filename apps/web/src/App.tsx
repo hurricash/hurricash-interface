@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
-import { poolPath, relayersPath, routeToDevnet } from './pool-link';
+import { poolPath, relayersPath } from './pool-link';
 import { BrandIntro } from './BrandIntro';
 import { StormField } from './StormField';
 import { headline, positioning } from './brandGeometry';
@@ -42,7 +42,7 @@ function Header() {
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map(([label, url]) => (
-            <Link key={url} to={url} reloadDocument={routeToDevnet && url.startsWith('/devnet/')}>
+            <Link key={url} to={url}>
               {label}
             </Link>
           ))}
@@ -66,7 +66,7 @@ function Header() {
             }}
           >
             {navigation.map(([label, url]) => (
-              <Link key={url} to={url} reloadDocument={routeToDevnet && url.startsWith('/devnet/')} onClick={() => setOpen(false)}>
+              <Link key={url} to={url} onClick={() => setOpen(false)}>
                 {label}
                 <ArrowDownRight size={16} />
               </Link>
@@ -90,7 +90,7 @@ function Hero() {
           </h1>
           <p>{positioning}</p>
           <div className="hero-actions">
-            <Link className="button primary" to={poolPath} reloadDocument={routeToDevnet}>
+            <Link className="button primary" to={poolPath}>
               Open pools <ArrowRight size={19} />
             </Link>
             <a className="text-link" href="#how-it-works">
@@ -108,12 +108,12 @@ const steps = [
   {
     icon: Layers3,
     title: 'Choose a pool',
-    body: 'Every note in a pool represents the same amount of SOL. Choose from 0.01 to 100 SOL.',
+    body: 'Choose 0.1, 1, 10, 25, 50 or 100 SOL. Each note in the pool represents the same amount.',
   },
   {
     icon: Fingerprint,
     title: 'Save your note',
-    body: 'Save the encrypted backup before signing. The program records your commitment when your wallet funds the vault.',
+    body: 'Download the text file before signing. Anyone with a copy of a funded note can withdraw its SOL.',
   },
   {
     icon: Check,
@@ -163,10 +163,10 @@ function NoteFiles() {
       <div className="wrap split">
         <div>
           <h2>
-            Your note files<span>.</span>
+            Your deposit records<span>.</span>
           </h2>
           <Link className="under-link" to="/docs/protocol">
-            View the file formats <ArrowUpRight size={14} />
+            How withdrawals work <ArrowUpRight size={14} />
           </Link>
         </div>
         <div className="file-list">
@@ -174,24 +174,22 @@ function NoteFiles() {
             <FileKey2 aria-hidden="true" />
             <div>
               <h3>
-                Encrypted backup <code>.json</code>
+                Private note <code>.txt</code>
               </h3>
               <p>
-                Save this file before signing a deposit. Your password opens the note on another
-                device.
+                Keep the original file private. Open it in Withdraw to read the pool amount on this device.
               </p>
             </div>
             <ArrowUpRight size={16} />
           </Link>
-          <Link className="file-row" to="/docs/api">
+          <Link className="file-row" to="/docs/withdrawals">
             <FileCheck2 aria-hidden="true" />
             <div>
               <h3>
-                Withdrawal proof <code>.bin</code>
+                Public receipt
               </h3>
               <p>
-                Download the public proof after verification. The gateway can check it without your
-                backup or password.
+                Check the transaction signature on Solana. A receipt cannot replace your withdrawal note.
               </p>
             </div>
             <ArrowUpRight size={16} />

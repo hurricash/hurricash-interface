@@ -11,7 +11,6 @@ import {
 import {
   classicContext,
   classicDepositInstruction,
-  classicDevnetGenesis,
   classicMainnetGenesis,
   classicProgram,
   classicWithdrawInstruction,
@@ -80,7 +79,6 @@ async function fixture(withdraw = false) {
 }
 
 test('Mainnet v2 deposits and self-submissions cost 0.001 SOL per transaction including priority', async () => {
-  expect(poolPriorityFeeLamports(classicDevnetGenesis)).toBe(0n);
   expect(poolPriorityFeeLamports('local')).toBe(0n);
   for (const withdraw of [false, true]) {
     const { message, sign, verify, signer, ix } = await fixture(withdraw);

@@ -17,12 +17,12 @@ import { api, activeEndpoint, nodeAt, pollAfterRead } from './connection';
 import { RpcConnection } from './RpcConnection';
 
 import { assertClassicRelease } from '@hurricash/classic/chain';
-import { mainnet, release } from './classic-release';
+import { minimumStakeTokens } from '@hurricash/classic/policy';
+import { release } from './classic-release';
 import { checkRegistration, registrationEndpoint } from '@hurricash/classic/registration';
 import { classicDirectory } from './relayer-health';
 
 async function checkRegistryRelease() {
-  if (!mainnet) return;
   const endpoint = activeEndpoint();
   if (!endpoint || !release) throw Error('Mainnet registry verification is unavailable.');
   await assertClassicRelease(nodeAt(endpoint), release);
@@ -34,7 +34,7 @@ export function Relayers() {
     [cfg, setCfg] = useState<ChainConfig | null>(null),
     [loadError, setLoadError] = useState('');
   const [action, setAction] = useState<Action>('Stake'),
-    [amount, setAmount] = useState('2000'),
+    [amount, setAmount] = useState(String(minimumStakeTokens)),
     [worker, setWorker] = useState(''),
     [endpoint, setEndpoint] = useState(''),
     [bps, setBps] = useState(30);
@@ -59,7 +59,7 @@ export function Relayers() {
           api<ChainConfig>('relay/config'),
         ]);
         if (current.genesis !== info.genesis) throw new Error('Gateway network mismatch.');
-        const checked = mainnet && release ? await classicDirectory(current, release, request.signal) : current;
+        const checked = await classicDirectory(current, release, request.signal);
         if (mounted) {
           setList(checked);
           setCfg(info);
@@ -80,7 +80,7 @@ export function Relayers() {
     };
   }, [revision]);
   useEffect(() => {
-    setAmount('2000');
+    setAmount(String(minimumStakeTokens));
     setError('');
     setWorker(own?.worker ?? '');
     setEndpoint(own?.endpoint ?? '');
@@ -142,7 +142,7 @@ export function Relayers() {
       if (action === 'Unstake' && qty > BigInt(own?.stakedUnits ?? 0))
         throw new Error('This amount exceeds your escrow balance.');
       if (action !== 'Unstake') registrationEndpoint(endpoint);
-      if (mainnet && fresh.stakingMode === 'required' && action !== 'Register') {
+      if (fresh.stakingMode === 'required' && action !== 'Register') {
         const rpc = activeEndpoint();
         if (!rpc) throw Error('Connect to a Solana Mainnet RPC to check your balances.');
         await checkRegistration(nodeAt(rpc), fresh, owner,

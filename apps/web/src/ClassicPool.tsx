@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { address } from '@solana/kit';
 import { bytesToHex, type PoolId } from '@hurricash/sdk';
 import { walletTransaction } from '@hurricash/sdk/chain';
@@ -7,8 +7,6 @@ import { formatUnits, type Directory, type Quote } from '@hurricash/sdk/relayers
 import { makeClassicNote, openClassicNote, type ClassicTerms } from '@hurricash/classic';
 import {
   classicContext,
-  classicMainnetGenesis,
-  classicDevnetGenesis,
   classicPools,
   classicDepositInstruction,
   classicWithdrawInstruction,
@@ -30,12 +28,10 @@ import { checkedClassicQuote, classicDirectory, mayCheckWorker, RelayerHealthErr
 import { short, useWallet, WalletConnection } from './wallet';
 import { RpcConnection } from './RpcConnection';
 import { poolPriorityFeeLamports, signatureFeeLamports } from './pool-fees';
+import { assertReviewedQuote } from '@hurricash/classic/availability';
+import { assertCurrentProof, proofLifetimeSlots } from '@hurricash/classic/policy';
 
-const cliFile = import.meta.env.VITE_HC_CLASSIC_CLI;
-const cliDownload =
-  typeof cliFile === 'string' && /^hurricash-cli-\d+\.\d+\.\d+\.tgz$/.test(cliFile)
-    ? import.meta.env.BASE_URL + 'downloads/' + cliFile
-    : 'https://hurri.cash/downloads/hurricash-cli-0.9.0.tgz';
+const cliDownload = 'https://hurri.cash/downloads/hurricash-cli-0.10.0.tgz';
 
 function saveNote(text: string) {
   const url = URL.createObjectURL(new Blob([text, '\n'], { type: 'text/plain' }));
@@ -314,6 +310,7 @@ export default function ClassicPool({ pin }: { pin: ClassicPin }) {
         }
         const owner = address(wallet.account.address);
         const ix = await classicDepositInstruction(ctx, owner, note.commitment, state.count);
+        await assertClassicRelease(node, pin);
         abort.signal.throwIfAborted();
         const receipt = await wallet.send(
           head,
@@ -342,35 +339,28 @@ export default function ClassicPool({ pin }: { pin: ClassicPin }) {
       }
       if (!selected && !wallet.account) throw Error('Connect the wallet paying the network fee.');
       if (selected) setBusy('Checking the relayer…');
-      const chosen = selected ? await checkedClassicQuote(node, id, selected, pin, abort.signal) : null;
-      if (chosen) {
-        if (
-          !quote ||
-          chosen.worker !== quote.worker ||
-          chosen.feeLamports !== quote.feeLamports ||
-          chosen.endpoint !== quote.endpoint ||
-          chosen.relayer !== quote.relayer
-        )
-          throw Error('The quote changed. Review the fee and try again.');
-      }
+      const getReviewedQuote = async () => {
+        const fresh = await checkedClassicQuote(node, id, selected, pin, abort.signal);
+        assertReviewedQuote(quote, fresh);
+        return fresh;
+      };
+      const chosen = selected ? await getReviewedQuote() : null;
       const terms: ClassicTerms = {
         recipient: to,
         feeRecipient: chosen?.worker ?? to,
         feeLamports: BigInt(chosen?.feeLamports ?? '0'),
-        expirySlot: BigInt(head.slot + 900),
+        expirySlot: BigInt(head.slot + proofLifetimeSlots),
       };
       setBusy('Generating the proof on this device…');
       const leaves = await readClassicLeaves(node, ctx, state.observedSlot, state.count);
       const packet = await prove(text, leaves, terms, abort.signal);
       if (bytesToHex(packet.root) !== bytesToHex(state.root))
         throw Error('The reconstructed root does not match the pool.');
+      // Proving can outlive a worker rotation or a fee update.
+      if (chosen) await getReviewedQuote();
       const currentHead = await node.config();
       const fresh = await readClassicPool(node, ctx, currentHead.slot);
-      if (
-        !fresh?.roots.some((root) => bytesToHex(root) === bytesToHex(packet.root)) ||
-        BigInt(currentHead.slot) >= terms.expirySlot
-      )
-        throw Error('The checkpoint expired. Generate a new proof.');
+      assertCurrentProof(fresh?.roots, packet.root, currentHead.slot, terms.expirySlot);
       await assertClassicRelease(node, pin);
       const p: Tracking = {
         genesis: pin.genesis,
@@ -431,12 +421,10 @@ export default function ClassicPool({ pin }: { pin: ClassicPin }) {
             Save a v2 note when depositing. Withdraw to a recipient of your choice in one Solana transaction.
           </p>
           <dl className="pool-spec">
-            {(pin.genesis === classicMainnetGenesis || pin.genesis === classicDevnetGenesis) && (
-              <div>
-                <dt>Network</dt>
-                <dd>{pin.genesis === classicMainnetGenesis ? 'Solana Mainnet' : 'Solana Devnet'}</dd>
-              </div>
-            )}
+            <div>
+              <dt>Network</dt>
+              <dd>Solana Mainnet</dd>
+            </div>
             <div>
               <dt>Asset</dt>
               <dd>
@@ -452,22 +440,11 @@ export default function ClassicPool({ pin }: { pin: ClassicPin }) {
             </div>
           </dl>
           <RpcConnection disabled={!!busy} />
-          {cliDownload && (
-            <p className="field-note">
-              <a className="under-link" href={cliDownload} download>
-                Download the CLI
-              </a>
-              {' · '}
-              <a className="under-link" href={cliDownload + '.sha256'}>
-                SHA-256 checksum
-              </a>
-            </p>
-          )}
-          {pin.genesis !== classicMainnetGenesis && (
-            <Link className="under-link" to="/pool?version=1&operation=withdraw">
-              Recover a v1 note
-            </Link>
-          )}
+          <p className="field-note">
+            <a className="under-link" href={cliDownload} download>Download the CLI</a>
+            {' · '}
+            <a className="under-link" href={cliDownload + '.sha256'}>SHA-256 checksum</a>
+          </p>
         </div>
         <div className="console">
           <div className="tabbar" role="group" aria-label="Operation">

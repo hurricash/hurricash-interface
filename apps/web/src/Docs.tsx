@@ -1,4 +1,4 @@
-import { poolPath, routeToDevnet } from './pool-link';
+import { poolPath } from './pool-link';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import ReactMarkdown from 'react-markdown';
@@ -6,44 +6,26 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { Brand } from './App';
-import deploymentCostsUrl from '../../../content/verification/results/deployment-costs.json?url&no-inline';
 import './docs.css';
 
 const pages = [
   ['', 'Getting started', 'START'],
-  ['note', 'Deposits and withdrawals', 'NOTES'],
-  ['withdrawals', 'Withdrawal paths', 'WITHDRAWALS'],
-  ['settlement', 'Staged withdrawals', 'STAGED'],
+  ['note', 'Withdrawal notes', 'NOTES'],
+  ['withdrawals', 'Withdraw SOL', 'WITHDRAWALS'],
   ['relayers', 'Run a relayer', 'RELAYERS'],
-  ['local', 'Run the local stack', 'LOCAL'],
-  ['protocol', 'Protocol and wire format', 'PROTOCOL'],
+  ['cli', 'Command line', 'CLI'],
+  ['protocol', 'Protocol', 'PROTOCOL'],
   ['api', 'SDK and API', 'API'],
-  ['rpc', 'RPC providers and rotation', 'RPC'],
-  ['benchmark', 'Tests and benchmarks', 'BENCHMARK'],
-  ['plan', 'Implementation plan', 'BUILD'],
-  ['status', 'Stack status', 'STATUS'],
-  ['checklist', 'Delivery checklist', 'TODO'],
+  ['rpc', 'RPC endpoints', 'RPC'],
 ] as const;
+
 const source = import.meta.glob<string>('../../../content/docs/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
+  query: '?raw', import: 'default', eager: true,
 });
-const settlementEvidence = import.meta.glob<string>(
-  '../../../content/verification/results/{staged-*,ood-checkpoint,pcs-checkpoint,air-checkpoint,fri-checkpoint,sponsored-http,public-devnet-release,public-rpc-endpoints,public-rpc-round-robin}.json',
-  { query: '?url&no-inline', import: 'default', eager: true },
-);
+
 const url = (slug: string) => (slug ? '/docs/' + slug : '/docs');
 const docLink = (href?: string) => {
   if (!href) return undefined;
-  if (href === '../apps/web/public/research/report.json') return '/research/report.json';
-  if (href === '../verification/results/release.json') return '/research/release.json';
-  if (href === '../verification/results/deployment-costs.json') return deploymentCostsUrl;
-  const evidence = href.startsWith('../verification/results/')
-    ? settlementEvidence['../../../content/' + href.slice(3)]
-    : undefined;
-  if (evidence) return evidence;
-  if (href === 'http://127.0.0.1:5173/pool') return '/pool';
   const local = /^(?:\.\/)?([A-Z]+)\.md(#.*)?$/.exec(href);
   const target = local && pages.find((p) => p[2] === local[1]);
   return target ? url(target[0]) + (local![2] ?? '') : href;
@@ -89,7 +71,7 @@ export default function Docs() {
             <Brand href="/" />
             <span>Documentation</span>
           </div>
-          <Link className="back-lab" to={poolPath} reloadDocument={routeToDevnet}>
+          <Link className="back-lab" to={poolPath}>
             Open pools <ArrowUpRight size={15} />
           </Link>
         </div>

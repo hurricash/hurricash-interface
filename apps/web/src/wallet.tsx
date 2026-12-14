@@ -12,6 +12,7 @@ import {
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ChevronRight, QrCode, Wallet as WalletIcon, X } from 'lucide-react';
 import { getBase58Decoder } from '@solana/kit';
+import { classicMainnetGenesis } from '@hurricash/classic/chain';
 import type { ChainConfig } from '@hurricash/sdk/chain';
 import { useWalletLink, walletConnectEnabled } from './wallet-session';
 
@@ -19,17 +20,14 @@ const QrCodeImage = lazy(async () => ({ default: (await import('qrcode.react')).
 
 export type JobState = { signature: string; state: string; error?: string; slot?: number };
 export const network = (cfg: ChainConfig) =>
-  ({
-    'solana:localnet': 'Custom devnet',
-    'solana:devnet': 'Devnet',
-    'solana:testnet': 'Testnet',
-    'solana:mainnet': 'Mainnet beta',
-  })[cfg.chain] ?? cfg.chain;
+  cfg.chain === 'solana:mainnet' && cfg.genesis === classicMainnetGenesis ? 'Solana Mainnet' : 'Unsupported network';
 export const short = (s: string) => s.slice(0, 6) + '…' + s.slice(-5);
 function useWalletSession() {
   const { active, ...link } = useWalletLink();
   const { wallet, account } = link;
   async function signTransaction(conf: ChainConfig, wire: Uint8Array<ArrayBuffer>) {
+    if (conf.chain !== 'solana:mainnet' || conf.genesis !== classicMainnetGenesis)
+      throw new Error('Signing requires Solana Mainnet.');
     if (!wallet || !account) throw new Error('Connect a wallet to sign.');
     if (active.current?.wallet !== wallet || active.current.account.address !== account.address)
       throw new Error('The active wallet account or network changed.');

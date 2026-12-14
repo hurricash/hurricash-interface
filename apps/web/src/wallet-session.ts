@@ -13,7 +13,7 @@ declare const __HC_GENESIS__: string;
 const storageKey = 'hurri/wallet/' + __HC_GENESIS__;
 const projectId = import.meta.env.VITE_HC_WALLETCONNECT_PROJECT_ID?.trim();
 const chain = walletChainForGenesis(__HC_GENESIS__);
-export const walletConnectEnabled = !!projectId && chain !== 'solana:localnet';
+export const walletConnectEnabled = !!projectId && chain === 'solana:mainnet';
 const topicPrefix = 'wc:';
 
 export type SigningWallet = Pick<Wallet, 'accounts' | 'chains' | 'name'> & {

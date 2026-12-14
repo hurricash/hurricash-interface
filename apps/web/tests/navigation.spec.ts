@@ -24,19 +24,19 @@ test('internal routes share one document, including history and section links', 
   await expect(page).toHaveTitle('Relayers · Hurricash');
   await navigation.getByRole('link', { name: 'Documentation' }).click();
   const guides = page.getByRole('navigation', { name: 'Documentation', exact: true });
-  await guides.getByRole('link', { name: 'Implementation plan' }).click();
-  await expect(page).toHaveURL(/\/docs\/plan$/);
+  await guides.getByRole('link', { name: 'Protocol' }).click();
+  await expect(page).toHaveURL(/\/docs\/protocol$/);
   await expect(page.locator('#article')).toBeFocused();
-  await page.getByRole('link', { name: 'Host the web client' }).click();
-  await expect(page.locator('#public-frontend')).toBeInViewport();
+  await page.getByRole('link', { name: 'Check a payout' }).click();
+  await expect(page.locator('#check-a-payout')).toBeInViewport();
   await page.goBack();
-  await expect(page).toHaveURL(/\/docs\/plan$/);
+  await expect(page).toHaveURL(/\/docs\/protocol$/);
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Getting started with Hurricash',
   );
   await page.goForward();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('SOL pool implementation plan');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Classic v2 on Solana');
   await page.getByRole('link', { name: 'Hurricash home' }).click();
   await expect(page).toHaveTitle('Hurricash · Private transactions');
   await expect(page.locator('.brand-intro')).toHaveCount(0);
@@ -54,24 +54,17 @@ test('a mobile documentation deep link opens directly and navigates without relo
     if (request.isNavigationRequest() && request.frame() === page.mainFrame())
       documents.push(request.url());
   });
-  await page.goto('/docs/plan#quantum-security-and-recovery-decisions');
-  await expect(page.locator('#quantum-security-and-recovery-decisions')).toBeInViewport();
-  await page.getByRole('combobox', { name: 'Page', exact: true }).selectOption('status');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stack status');
-  const budgetLink = page.getByRole('link', { name: 'Earlier deployment estimate', exact: true });
-  const budget = await page.request.get(
-    await budgetLink.evaluate((a: HTMLAnchorElement) => a.href),
-  );
-  expect(budget.ok()).toBe(true);
-  const { mainnetDeployment } = await budget.json();
-  expect(mainnetDeployment.frontend.onchainLamports).toBe(0);
-  expect(mainnetDeployment.denominationsSOL).toEqual(['0.1', '1', '10', '25', '50', '100']);
+  await page.goto('/docs/protocol#proof-lifetime');
+  await expect(page.locator('#proof-lifetime')).toBeInViewport();
+  await page.getByRole('combobox', { name: 'Page', exact: true }).selectOption('cli');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hurricash CLI');
+  await expect(page.locator('#article')).toContainText('hurricash-cli-0.10.0.tgz');
   await page.getByRole('link', { name: 'Open Hurricash', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Private transactions.', level: 1 }),
   ).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stack status');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hurricash CLI');
   await page.getByRole('link', { name: 'Open pools', exact: true }).click();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page

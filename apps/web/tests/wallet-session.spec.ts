@@ -17,7 +17,7 @@ test.beforeEach(async ({ context }) => {
         const account = {
           address: '11111111111111111111111111111111',
           publicKey: new Uint8Array(32),
-          chains: ['solana:devnet', 'solana:mainnet', 'solana:localnet'],
+          chains: ['solana:mainnet'],
           features: ['solana:signTransaction'],
         };
         const wallet = {
