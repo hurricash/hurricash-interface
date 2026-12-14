@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<body>
+<div id="fixture"></div>
+<script type="module">
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { SealedWithdrawal } from '../../src/SealedWithdrawal.tsx';
+  import { SavedSponsoredWithdrawals } from '../../src/SponsoredWithdrawalStatus.tsx';
+
+  const worker = 'CPepCTRkuEfExDGfih7N9hyqSNfVVD8LkW2jidJUn2h1';
+  const quote = {
+    genesis: 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG',
+    relayer: 'BzDsfGBjuvan7hZjPVCkE79Qw9pTrzqqstphnqf78W69',
+    endpoint: 'https://worker.example', worker, feeBps: 30, feeLamports: '30000',
+  };
+  const query = new URL(location.href).searchParams;
+  const directory = {
+    genesis: query.get('genesis') || quote.genesis,
+    operators: [{ address: quote.relayer, endpoint: query.get('endpoint') || quote.endpoint }],
+  };
+  const recipient = 'GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq';
+  const component = query.has('restore')
+    ? React.createElement(SavedSponsoredWithdrawals, { directory })
+    : React.createElement(SealedWithdrawal, {
+        rpc: 'https://rpc.example', requireSponsorshipEstimate: true, id: '0.01',
+        walletSession: query.has('wallet') ? { wallets: [], account: null } : undefined,
+        recipient, quote, packet: new Uint8Array(350).fill(1), expiry: 10000, currentSlot: 20, newerDeposits: 0,
+      });
+  createRoot(document.getElementById('fixture')).render(component);
+</script>
+</body>
+</html>

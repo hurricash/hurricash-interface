@@ -1,0 +1,576 @@
+{
+  "release": "Hurricash custom devnet",
+  "source": {
+    "sha256": "f2c6392343843b41aabb6ce116dd34d837c5693cb48e85e6a24a124c44a0bb1b",
+    "files": 149,
+    "format": "Sorted relative path, NUL, raw SHA-256 per source file. Generated clients, build products, private state and research result files excluded."
+  },
+  "runtime": {
+    "agave": "4.4.2",
+    "sbfPlatformTools": "v1.58",
+    "nodeMajor": 26
+  },
+  "publicHURRIMint": null,
+  "mainnetDeployed": false,
+  "privateSettlementEnabled": false,
+  "poolUserOperations": [
+    "Deposit",
+    "Withdraw"
+  ],
+  "publicDeployment": {
+    "url": "https://hurri.cash",
+    "network": "custom-devnet",
+    "genesis": "4XQAUjjhU7P9SCKeiGVpfNb7e4VpQJNNiTzu7hQzES9b",
+    "programsDeployed": true,
+    "publicHURRIMint": null,
+    "publicPools": 7,
+    "publicOriginProofBytes": 2386727,
+    "publicProofVerified": true,
+    "worker": {
+      "record": "BzRNvFD8TD6SfnBqt2p8586LktfeHejkzPKKg5z7FUXV",
+      "endpoint": "https://hurri.cash/worker",
+      "worker": "9cKjZCAmjwpPJjirTEQJw4xxUyf38qYZS6Nwqzv34QHC",
+      "feeBps": 30,
+      "testStakedUnits": "2000000000",
+      "workerReserveLamports": "50000000",
+      "signedChallengeVerified": true,
+      "heartbeatSignature": "5BBYaPNW8Ls2ZMVy36beZcdFvCUHTp3SQ5HjdHvx4buhUs8u9AFt9Juac9dD8NZoPxsGxWoxMe7hi2QXZeoue9bp",
+      "heartbeatComputeUnits": 6528
+    },
+    "privateSettlementEnabled": false,
+    "browser": {
+      "domain": "https://hurri.cash",
+      "tlsValidated": true,
+      "checks": [
+        {
+          "width": 1440,
+          "path": "/",
+          "status": 200,
+          "h1": "Private transactions."
+        },
+        {
+          "width": 1440,
+          "path": "/pool",
+          "status": 200,
+          "h1": "SOL pools."
+        },
+        {
+          "width": 1440,
+          "path": "/relayers",
+          "status": 200,
+          "h1": "Relayers."
+        },
+        {
+          "width": 1440,
+          "path": "/docs",
+          "status": 200,
+          "h1": "Getting started with Hurricash"
+        },
+        {
+          "width": 1440,
+          "path": "/docs/status",
+          "status": 200,
+          "h1": "Stack status"
+        },
+        {
+          "width": 390,
+          "path": "/",
+          "status": 200,
+          "h1": "Private transactions."
+        },
+        {
+          "width": 390,
+          "path": "/pool",
+          "status": 200,
+          "h1": "SOL pools."
+        },
+        {
+          "width": 390,
+          "path": "/relayers",
+          "status": 200,
+          "h1": "Relayers."
+        },
+        {
+          "width": 390,
+          "path": "/docs",
+          "status": 200,
+          "h1": "Getting started with Hurricash"
+        },
+        {
+          "width": 390,
+          "path": "/docs/status",
+          "status": 200,
+          "h1": "Stack status"
+        }
+      ]
+    },
+    "vpsServices": [
+      "Static frontend",
+      "Cloudflare Tunnel",
+      "Relayer worker"
+    ],
+    "testWorkstationServices": [
+      "Custom-devnet validator",
+      "Gateway",
+      "PostgreSQL index"
+    ]
+  },
+  "customDevnet": {
+    "network": "custom-devnet",
+    "genesis": "4XQAUjjhU7P9SCKeiGVpfNb7e4VpQJNNiTzu7hQzES9b",
+    "authority": "2taNi3PrjVkfymRhBk6WgnqAQBqBknjyWTLgfobeVo4v",
+    "programs": {
+      "verifier": {
+        "signature": "5Thf9mLydxHbZhG128gBqjE9snriKcsBfaiHCExDFNAm6fMQQReur2ZaoSieFgXA3RcXjkyi7s2f9pQipKJHmFsw",
+        "deployerLamportsSpent": 7107501400,
+        "program": "2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws",
+        "programData": "2NwdbDrCKbcuuxu32hv1xFQ4gXhy3pywPGpem7fo6zN2",
+        "elfBytes": 1020128,
+        "sha256": "95bfc077ad968f8906f056d195a6f06e58097db4f64b404b5fc4f02315411d66",
+        "programAccountLamports": 1141440,
+        "programDataLamports": 7101294960,
+        "slot": 588
+      },
+      "pool": {
+        "signature": "2HyCnAw3SMx1BheJYz4FSxHgoZVXDKCVMSnDa4rdwzXLMnHzLCZjy52YmZEw8VYmq3yy4zi6xGQwgK3bSjyojLqD",
+        "deployerLamportsSpent": 3104888600,
+        "program": "3U99wa39kqXSvK2ni5MtAUUqjuWdU9brKZoRwmP7CcNL",
+        "programData": "9CciacyvBZ5EKq5BanRoSTEcb8wJHVT3pPtr4U9H23s",
+        "elfBytes": 445448,
+        "sha256": "72281492523f012e9391db4d4840e60db9fb6442e7ad577ebbe3907c29c5ecd1",
+        "programAccountLamports": 1141440,
+        "programDataLamports": 3101522160,
+        "slot": 711
+      }
+    },
+    "testMint": "4hz6pgkoDQFcuz5yLiePdRsRSyxGu13XyXaNZjW6ebxf",
+    "releaseGateTransactions": {
+      "genesis": "4XQAUjjhU7P9SCKeiGVpfNb7e4VpQJNNiTzu7hQzES9b",
+      "program": "3U99wa39kqXSvK2ni5MtAUUqjuWdU9brKZoRwmP7CcNL",
+      "releaseDepositsClosed": true,
+      "removedInstructionRejected": true,
+      "vaultUnchanged": true,
+      "rejectedDeposit": "4sLJXrxExavoDYxczrmATunYRo5GdKaVpCjeqcqPY4fx8ofkxCXpSN5fzu79DxzbpCHhe8x4GnVUMjL2zmqgjjH7",
+      "rejectedRemovedInstruction": "UJmUcTDqaoPGXC6HajbEP31GVCpbDkhKgPagQ4K6GHn9cGKDeqDmT7vW4hLdf7NMqRDsbjpHqruyq2d97SfBvGP"
+    }
+  },
+  "qualificationLedger": {
+    "description": "Separate disposable ledger. Its pool build opens deposits solely for its funded test signer.",
+    "custodyAndStaking": {
+      "genesis": "7unwYGS69AGknVpfxMkRec3w2wD2Qx1fhrWiC8xsBTRd",
+      "program": "3U99wa39kqXSvK2ni5MtAUUqjuWdU9brKZoRwmP7CcNL",
+      "mint": "Vg4rmYqu9Pse4NppE8ShPzSrserWiGhyJaLUXLAJu82",
+      "record": "6njJjnxruKYKTLhPQEhkuqKQa5xmb472FZhjmSqXwHcU",
+      "registry": "8yNnqSXMcE1UMTrg8ZeuyYiT4F8Q1t88pqeFmrdaSrKt",
+      "registration": "3wHFoGpDcnj544JXtwWZs5k66M8s6smq34jegPgHz68XkGj5jdQMeSDW3FsFwbdGmLynyXVxYGYdbemWUtts9zRF",
+      "topup": "3wPhrCcaisy7T6D2c6SJ8Q4jBZj2m7BcKjQGuLqsLREZ78Sfiu5DLU3UnkU9NNjB2BxF3BEDCw76HkYshCTi3MFg",
+      "released": "4BXXingSh7xf3PR3z8YZJipWeq2qdzAw4e7zd2GfLeRcu2HYCBCDR8D16Qo6pwhDueB44WN8XQNfVHMsHTUQxjjz",
+      "heartbeat": "5FSZd3ABGKTPsfEpbKVkt4HhstwBXDVHHCotGDc3cBtJAaacjBivXEQcDbXCf8KDoAdPR82zkTK6iaWr4TxoryAs",
+      "fees": [
+        {
+          "bps": 25,
+          "feeLamports": "62500000",
+          "recipientLamports": "24937500000"
+        },
+        {
+          "bps": 35,
+          "feeLamports": "87500000",
+          "recipientLamports": "24912500000"
+        },
+        {
+          "bps": 30,
+          "feeLamports": "75000000",
+          "recipientLamports": "24925000000"
+        }
+      ],
+      "amounts": [
+        {
+          "pool": "0.01",
+          "deposit": "RA7rQeRmpMXugqDHAE4CpbuEqwnVETx44hBwWs6BXSTGvyy3HKtE6C2DJNyMbQxWnd56W17ncJBu3Mcv58PNQdS",
+          "afterLamports": 11169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "10000000",
+          "root": "6810bf0f1b59adff3bcd8e0c504c4f4ddaab540439b607e9b8efb7ff4f93f5da7e5c105b53abe606c5d63b6132cb2976"
+        },
+        {
+          "pool": "0.1",
+          "deposit": "56qcumd1nnBND6J7kCbBskJhYBmgRLyg9XGQfbDhewZ33a2yGGGPKV8vsDma5KdCWSveG9VHKUdqcSNi3ty5KQE3",
+          "afterLamports": 101169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "100000000",
+          "root": "179d89d58819dd82d02a30e27311a4628439e27dd22c859cbe281911f09304f9c70fa30c0a04da401e912807cdd4b8a5"
+        },
+        {
+          "pool": "1",
+          "deposit": "2FmXKLePtioKtE6qkmBSN5SMbbeK1D3F6N19K8bzQrzfXjyJA61YKc7HeH6R2ffPn9S2ZScykwB2Bv74nR5365t3",
+          "afterLamports": 1001169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "1000000000",
+          "root": "57ea68c45f4c524ad45e22a2e785907f200e9bc58b8f2d8d0298370063efc95810b18bf7c252e34a37158947dd5c3f89"
+        },
+        {
+          "pool": "10",
+          "deposit": "2Eupm1EPrqpKg6yfVj5phG58HUFNWqLG3tdR7gVnmCWdfoKNJeWA5dtPoe8Nq3yN3iRSUQpTiWNDmM88N2UFxJjC",
+          "afterLamports": 10001169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "10000000000",
+          "root": "3eb86e585ce137a440e760e2baa45d175454e423f8d800fe0d54126533d311e78b44618c878064367136875d0e6d0899"
+        },
+        {
+          "pool": "25",
+          "deposit": "3GbyHjomCpFtduBwe1NrzoHSYQrkfyKSUkFxkuJoYxJUkLeqHsCJrEBdZAt7WMAVpvdVNpQYSe6wAo4MXuNZKVms",
+          "afterLamports": 25001169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "25000000000",
+          "root": "fcf46bf4843149d59b521e5126555580be3c1ec89ad5bba2437263837397dbccade946766fa45c27f70635d9f78098e1"
+        },
+        {
+          "pool": "50",
+          "deposit": "2AiyDepomuyHy3aYRgLK4mKXQMZVEAY6hNWkgKDQKu6mfobmTqpkV4xrXRSxQWnX7GH2z9GfmSz6PnoVAvPvd5cL",
+          "afterLamports": 50001169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "50000000000",
+          "root": "64cd43c6dfae4c860eaad0a8e89057fff56b3039b80a14383145f4ffc6d34ffb1b6180df40668da281977905384a985a"
+        },
+        {
+          "pool": "100",
+          "deposit": "2qKKMAGcdd2QTS5gSAHvxY4KsSbHswTGF5cDdx6C9xTAf6rwAkU3R3Xr9MAaymq4Fhx8WpA2gJFBY1xHU83xh89G",
+          "afterLamports": 100001169280,
+          "beforeLamports": 1169280,
+          "depositLamports": "100000000000",
+          "root": "4d0504c0399d07254c62291d229e8e805576d0af0ef10b34cd1e166b38d42d9908a7c8fef7aea92769ed4abb70bbfd7b"
+        }
+      ]
+    },
+    "atomicityAndBuffers": {
+      "genesis": "7unwYGS69AGknVpfxMkRec3w2wD2Qx1fhrWiC8xsBTRd",
+      "concurrentDeposits": [
+        "5maPGV9CGxw5QqRv9PZ6Frto2mjnquDWLmKHqscjK4jfqq4HFypoNdHxjGjywNV1FvkZptYWYP3et94VTfu6gwY7",
+        "4WjDgGQtgC4fja7AD8UxtoyFVBR5VxBCQvgXhMYf1wGvjFehoKCk3WbqivksMyiPeAqM8pSSicoE1EgGsYo4DDyK"
+      ],
+      "retainedLamports": 20000000,
+      "created": "2igeFmRtRmRt8oqHWECvRmMrZgqfB8tfmfTwAEgp6rbGPXTcANx5FTKdYXakT9JTPdACcXkPxmERt8aVTW8Q7kur",
+      "closed": "2X9NYzR9FsfxCjLZeQtkRbKQ9Kr4AJY2fCiSSkKGB4kbBBXi1cPA1fCgQc7k8U8kKGc8V2ng1qTP3no1J9EbpKZf",
+      "rentReturnedLamports": 11031600,
+      "combinedPublicStatement": true,
+      "malformedPrivatePayoutRejected": true,
+      "failedWithdrawalPreservedVault": true,
+      "failedWithdrawalPreservedNullifier": true,
+      "batchedDeposits": {
+        "notes": 4,
+        "signature": "4kYkEUrezWMCF5LB8UYAbUET4AbSF6FFdZkEUFFXJrSKYFdR7hLPJwRqzkx1iynFVVtfYyh4XkgnJoDZ5jHdk41Z",
+        "feeLamports": 5000,
+        "computeUnits": 1086197
+      }
+    },
+    "rootWindowAndCompetition": {
+      "genesis": "7unwYGS69AGknVpfxMkRec3w2wD2Qx1fhrWiC8xsBTRd",
+      "rootWindow": 64,
+      "rootAgeAtRejection": 65,
+      "uniqueDeposits": 66,
+      "closed": "2J5caisNcdqS9iDDG5d3HQciko6nGCaeMuprVTf21vAjEj6MXFy8MwwEDtXqppK6SLMVQFbHszD2V545iWC6aWpu",
+      "winning": "4wTs5QkNzrwzEiV6trccwX7pXWuS9A7V5rMC9CGQeKo7i6zxFTr7PZ6S3zG5SXHFZ1EENT4ikvAr5cBuxNyZsWe8",
+      "losing": "5GKwsnSpVwUan143c8ebC2VbBYP9jPEX8g5jgzVf3cJ7stXvsjeSiKsxuX96iBngxeNX65pz88g6BD1NMVMuka9U",
+      "underfundedExcluded": true,
+      "expiredHeartbeatExcluded": true,
+      "oldCheckpoint": "4cfdda53084f78e01870de897619f1c8b3d6fc451d3e0c9d9e97a02417df2a7fc1096c0adb188cf7f54f68ea32a83980"
+    },
+    "databaseAndRelay": {
+      "genesis": "7unwYGS69AGknVpfxMkRec3w2wD2Qx1fhrWiC8xsBTRd",
+      "restoredPoolRoots": 7,
+      "duplicateSignedSubmission": true,
+      "validatorAcceptedBeforeLostAcknowledgement": true,
+      "finalizedAfterGatewayRestart": "2y1TZHnhTch4EHzCjeP4yhdxgnLSAQsSc9hR17btHrMSjo5cvuxHbeQ7Qj5krqwuTKgUgvVTcgYVuP9PZgBzxAWG",
+      "sponsorLimitEnforced": true,
+      "staleRpcRejected": true,
+      "wrongGenesisRejected": true,
+      "expiredBlockhashRejected": true
+    },
+    "browserAndWorker": {
+      "pool": "0.01",
+      "packetBytes": 2386967,
+      "deposit": "YNYNdX5tspnVTwxHfcrGdmG1JpUTZEFDuSezXKfFRWWWxMPLc58oah25eudXE3JqQ3aptqJebTmyEUVCsyza3PD",
+      "relayer": "6njJjnxruKYKTLhPQEhkuqKQa5xmb472FZhjmSqXwHcU",
+      "job": "64dea8fdee5e43a2b5fbe4bf3c1337b93a9e9960ed645a9fb991927a35d81013",
+      "feeBps": 30,
+      "workerRestartRestoredJob": true
+    }
+  },
+  "proofs": {
+    "nativeV1": {
+      "damaged_proof_rejected": true,
+      "fixed_wire_bytes": 2385381,
+      "fixed_wire_native_peak_bytes": 6220503,
+      "fixed_wire_verify_ms": 12,
+      "fri_queries": 88,
+      "native_verify_additional_heap_peak_bytes": 6220503,
+      "profile": "sha3-384-v1",
+      "proof_bytes": 2384189,
+      "prove_ms": 170,
+      "public_digest_mutations_rejected": 5,
+      "trace_height": 1024,
+      "trace_width": 2633,
+      "tree_depth": 20,
+      "truncation_rejected": true,
+      "verify_ms": 11
+    },
+    "nativeCandidate": {
+      "columns": 166,
+      "damagedProofRejected": true,
+      "feeLamports": 75000000,
+      "friQueries": 88,
+      "fullMembershipDepth": 20,
+      "poolSOL": 25,
+      "profile": "candidate-poseidon2-goldilocks16-v2",
+      "proofBytes": 479448,
+      "proveMs": 45,
+      "publicMutationsRejected": 5,
+      "rows": 256,
+      "verifyMs": 7
+    },
+    "signedValidatorChecks": {
+      "postcard": {
+        "signature": "5PxoLWC5L2tonyUA2K2G5KFkbgMviJnjwPw3umppE6FrsUARxsXtTSNQseijaDn5tAtrnLzEa28JSygcfhsJXVYH",
+        "slot": 6,
+        "genesis": "6tFioBQ6wADB372Hn5pPhK1wce4bpqVtQsCZWyKdvd8A",
+        "commitment": "finalized",
+        "err": {
+          "InstructionError": [
+            2,
+            "ProgramFailedToComplete"
+          ]
+        },
+        "unitsConsumed": 925765,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws invoke [1]",
+          "Program log: Instruction: Verify",
+          "Program log: Starting withdrawal verifier",
+          "Program log: Error: memory allocation failed, out of memory",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws consumed 925409 of 1399700 compute units",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws failed: SBF program panicked"
+        ],
+        "fixtureBytes": 2382618,
+        "fixtureSha256": "81e0074f413525a491c0d3fac77aa7b5ba567364de3167f957b8b1bbada1c22d",
+        "uploadWritesAt900Bytes": 2648,
+        "baseFeeLamportsAtOneSignaturePerWrite": 13240000
+      },
+      "fixed": {
+        "signature": "2UVwwCqPMk9X8aLfhEtkbJjtrQW2sZkT1A4rStE39XaaqWfEYQsSEdmnGs2hyLdMQSxa1NnJpRyamhLMeCWF8XoC",
+        "slot": 6,
+        "genesis": "9uGn9hvR4ixkYrcaUhurAei8RjMEd7x2z8rrYQ5mEM3W",
+        "commitment": "finalized",
+        "err": {
+          "InstructionError": [
+            2,
+            "ProgramFailedToComplete"
+          ]
+        },
+        "unitsConsumed": 1400000,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws invoke [1]",
+          "Program log: Instruction: VerifyFixed",
+          "Program log: Starting withdrawal verifier",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws consumed 1399644 of 1399700 compute units",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws failed: exceeded CUs meter at BPF instruction"
+        ],
+        "fixtureBytes": 2383989,
+        "fixtureSha256": "58f66f348e86cb246b3dfcbd9428de8ef9be7645cc07a204ca1e08cbd8a1adfd",
+        "uploadWritesAt900Bytes": 2649,
+        "baseFeeLamportsAtOneSignaturePerWrite": 13245000
+      },
+      "compact": {
+        "signature": "39db5zdAhjTZtxF5QKKCeNmWMXn37AANbaBhfrveqECYaFqkpjdcAcPuVsaS2nVVV4NewonSdFb2QpTn8KznP163",
+        "slot": 6,
+        "genesis": "8aAscrtrvDrMZnwfM9hgDGUbVQfyjD72R4QXwico2hF1",
+        "commitment": "finalized",
+        "err": {
+          "InstructionError": [
+            2,
+            "ProgramFailedToComplete"
+          ]
+        },
+        "unitsConsumed": 1400000,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws invoke [1]",
+          "Program log: Instruction: CompactBench",
+          "Program log: Starting compact membership verifier",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws consumed 1399644 of 1399700 compute units",
+          "Program 2UgS88rn7VfvVbnLz3HcF5Bkg8VVr7fJcMhENUZrRSws failed: exceeded CUs meter at BPF instruction"
+        ],
+        "fixtureBytes": 479448,
+        "fixtureSha256": "937679d582769eb76b4953a457d4d47ade49f116d410770c8b1bfff92130bdb9",
+        "uploadWritesAt900Bytes": 533,
+        "baseFeeLamportsAtOneSignaturePerWrite": 2665000
+      }
+    },
+    "uploadTransport": {
+      "current": {
+        "codec": "postcard",
+        "genesis": "4XQAUjjhU7P9SCKeiGVpfNb7e4VpQJNNiTzu7hQzES9b",
+        "program": "3U99wa39kqXSvK2ni5MtAUUqjuWdU9brKZoRwmP7CcNL",
+        "commitment": "finalized",
+        "proofBytes": 2382618,
+        "packetBytes": 2382858,
+        "packetSha256": "9022809d9e85e901b053f07efdb88135d547dd093928626c44d2fe7c4d41486a",
+        "bytesPerFullBatch": 3739,
+        "largestWireBytes": 4096,
+        "writeTransactions": 638,
+        "highestWriteCU": 27810,
+        "writeFeesLamports": 3190000,
+        "setupWritesSealCloseFeesLamports": 3210000,
+        "rentReturnedTestLamports": 16587092880,
+        "exactPacketReadBack": true,
+        "payoutSubmitted": false,
+        "signatures": {
+          "initialize": "5vvekhYqFTYHh8QhE6CLPs1JovoQYyNVa5RwHTZ7WwtkyAfF5YSJbppREKUFxMyyAUqwp38px1cWpBZNFgtfM6Q6",
+          "firstWrite": "2VgzRoSHLvgR6LT9ZuukBxWbVZFg7S2hyWxvvP2cxmWQoQpDDUfe2d7XvsmvnSKBCNGbv29XpNm9Etrveu6mRjY1",
+          "lastWrite": "JXjwsga7tczLXLxtEYU8pMgADbaPgTtYwdhntM6uMtMwXtu6cPVoiMrf8S4PD1umAtZAZ4D4qhx623jfKtpVZDg",
+          "seal": "wzixCpy8y53dqMf6HPRfS8PfW8kTK7MEBa9zugVF7k5W1dJBuvd77McT3soKD1BejVR2hSP3wUYcwWkDACHzMAh",
+          "close": "61FvVcALf5UymSXDkDU5UAfD5UmaiNYhNemZC3sDv9v5on6iqoGTVBhAf7Fn2kUxWp4PTwE1GR6iDgVoLc4wFY9q"
+        }
+      },
+      "compactCandidate": {
+        "codec": "compact",
+        "genesis": "4XQAUjjhU7P9SCKeiGVpfNb7e4VpQJNNiTzu7hQzES9b",
+        "program": "3U99wa39kqXSvK2ni5MtAUUqjuWdU9brKZoRwmP7CcNL",
+        "commitment": "finalized",
+        "proofBytes": 479448,
+        "packetBytes": 479688,
+        "packetSha256": "0f950126763aea79720d2b1bd6c897c30b457abdd8569e40d98d17d39eb43e63",
+        "bytesPerFullBatch": 3739,
+        "largestWireBytes": 4096,
+        "writeTransactions": 129,
+        "highestWriteCU": 20310,
+        "writeFeesLamports": 645000,
+        "setupWritesSealCloseFeesLamports": 665000,
+        "rentReturnedTestLamports": 3341029680,
+        "exactPacketReadBack": true,
+        "payoutSubmitted": false,
+        "signatures": {
+          "initialize": "2LchDU5kJuwgQbGuRoWzLzj5FKfsgb3UU76JM2waQgTTR8W2JaeWNrz6UtUZHy6P9gU8cKbVowJpzTAUgZd5AHcu",
+          "firstWrite": "5pocgNWzriB91kSbja16gUgYqFsFqnDX7bRa5s1MNxyx41Nnp7SU22UQAXrbpjsUUyvqqsfnt1TafravdihVHbfa",
+          "lastWrite": "3wbkb9R5SXyXPhv3AfJhUL45iA6rZFvbGQYtHAj4jeNNBQoJCSQ1BuPdswBPXaMURW9PYJHQeXtQA686eeUAv7jz",
+          "seal": "5VFFWZ5xomuQEGZRCJaZJ8ufiFZfYXUpeytT9T1RmZCm1DTYddoNde8JgmvDTzTBdYQg1JkdrXwdb9y3MfcFdH4s",
+          "close": "4rx2tfgE1qBkS5mnjUKpz4XkPswbsR63fBjKfHGCD4Ewre2eXyWJ62Cwe9G5xdBRc4PRuBF1eB82zDoe48McKisv"
+        }
+      }
+    },
+    "gateway": {
+      "validator": "Agave local",
+      "indexCommitment": "finalized",
+      "signedProfileInstruction": true,
+      "indexedExactlyOnceAfterRestart": true,
+      "validPublicPacket": true,
+      "testedProofBytes": 2386727,
+      "rejectedMutations": 2,
+      "settlementEnabled": false
+    }
+  },
+  "programTests": {
+    "cleanBuildProgramsMatchDeployedBytes": true,
+    "cleanBuildRustWorkspacePassed": true,
+    "cleanBuildSDKPassed": true,
+    "liteSVM": {
+      "runtime": "LiteSVM",
+      "generatedClient": true,
+      "profileStatus": true,
+      "malformedInputsRejected": true,
+      "emptyProofRejected": true,
+      "statusComputeUnits": 628
+    },
+    "mollusk": {
+      "accountsUnchanged": true,
+      "emptyProof": 6001,
+      "invalidPublicLength": 6000,
+      "profileStatus": true,
+      "runtime": "Mollusk",
+      "statusComputeUnits": 328
+    }
+  },
+  "assets": {
+    "apps/web/src/wasm/hurricash_bg.wasm": "1e084938f0176acab30217aedeebe11a8ca71fcd5a62c8ba7f617f35bd6b409e",
+    "dist/relayer-worker.mjs": "70719f4a0b7c494f20099f35ded38482b6c6d43a5b3a96b233caaaef93b149bc"
+  },
+  "mainnetQuote": {
+    "timestampUTC": "2026-12-10T03:54:15.010506+00:00",
+    "source": "https://api.mainnet-beta.solana.com",
+    "observedFinalizedSlot": 479655546,
+    "layout": "Upgradeable loader with maximum length equal to ELF length",
+    "programs": {
+      "verifier": {
+        "elfBytes": 1020128,
+        "programAndDataRentLamports": 2627697375,
+        "bufferRentLamports": 2627254475,
+        "observedBaseFeeSignatures": 1013
+      },
+      "pool": {
+        "elfBytes": 445448,
+        "programAndDataRentLamports": 1147896375,
+        "bufferRentLamports": 1147453475,
+        "observedBaseFeeSignatures": 445
+      }
+    },
+    "programRentLamports": 3775593750,
+    "poolVaultAndRegistryRentLamports": 25999775,
+    "stateAccountsBySize": {
+      "1112": 7,
+      "40": 7,
+      "113": 1
+    },
+    "baseFeePerSignatureLamports": 5000,
+    "estimatedTransactionFeesLamports": 7330000,
+    "estimatedDeploymentAndSetupLamports": 3808923525,
+    "largestTemporaryBufferLamports": 2627254475,
+    "conservativeFundingIncludingSeparateBufferLamports": 6436178000,
+    "poolOperationsWithoutPriorityFees": {
+      "deposit": {
+        "walletPaidNetworkFeeLamports": 5000,
+        "sponsorPaidNetworkFeeLamports": 10000,
+        "entryRentLamports": 772500,
+        "newPageRentLamports": 4408400,
+        "notesPerPage": 32
+      },
+      "proofGenerationNetworkFeeLamports": 0,
+      "successfulPrivatePayoutNetworkFeeLamports": null,
+      "spentRecordRentLamportsAtPayout": 556200,
+      "proofTransport": {
+        "current": {
+          "proofBytes": 2382618,
+          "legacyOneWriteNetworkFeeLamports": 13240000,
+          "batchedWriteTransactions": 638,
+          "batchedWritesNetworkFeeLamports": 3190000,
+          "setupWritesSealCloseNetworkFeeLamports": 3210000,
+          "reclaimableBufferAndSessionRentLamports": 6136747725
+        },
+        "compactCandidate": {
+          "proofBytes": 479448,
+          "legacyOneWriteNetworkFeeLamports": 2665000,
+          "batchedWriteTransactions": 129,
+          "batchedWritesNetworkFeeLamports": 645000,
+          "setupWritesSealCloseNetworkFeeLamports": 665000,
+          "reclaimableBufferAndSessionRentLamports": 1236084975
+        }
+      }
+    },
+    "excludes": [
+      "Token launch",
+      "HURRI stake",
+      "operator operating SOL",
+      "hosting and RPC",
+      "priority fees",
+      "future verifier growth"
+    ]
+  }
+}

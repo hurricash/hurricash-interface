@@ -1,0 +1,228 @@
+.doc-brand,
+.back-lab,
+.doc-turn,
+.doc-turn a,
+.doc-brand > span {
+  display: flex;
+  align-items: center;
+}
+.doc-brand {
+  gap: 20px;
+}
+.doc-brand > span {
+  font: 11px var(--mono);
+  color: var(--soft);
+  border-left: 1px solid var(--line);
+  padding-left: 17px;
+}
+.back-lab,
+.doc-turn a {
+  gap: 6px;
+  color: var(--lime);
+  font-size: 13px;
+}
+.doc-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  gap: clamp(35px, 8vw, 130px);
+  align-items: start;
+  padding-block: 54px;
+}
+.doc-aside {
+  position: sticky;
+  top: 24px;
+}
+.doc-aside nav {
+  display: grid;
+  margin-top: 18px;
+  border-left: 1px solid var(--matrix);
+}
+.doc-aside nav a {
+  padding: 9px 13px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+}
+.doc-aside nav a:hover,
+.back-lab:hover {
+  color: var(--white);
+}
+.doc-aside nav a[aria-current] {
+  background: var(--graphite);
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.doc-select {
+  display: none;
+}
+.doc-prose {
+  min-width: 0;
+}
+.doc-prose h1,
+.doc-missing h1 {
+  font-size: clamp(39px, 4.2vw, 65px);
+  white-space: normal;
+  letter-spacing: -0.055em;
+  font-weight: 510;
+  margin: 0 0 24px;
+  line-height: 1.04;
+}
+.doc-prose h2 {
+  margin: 38px 0 13px;
+  font-size: clamp(24px, 2.4vw, 36px);
+  letter-spacing: -0.04em;
+}
+.doc-prose h3 {
+  margin: 22px 0 9px;
+  font-size: 20px;
+}
+.doc-prose p,
+.doc-prose li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #bdc6be;
+}
+.doc-prose p + p,
+.doc-prose ul,
+.doc-prose ol {
+  margin: 14px 0;
+}
+.doc-prose ul,
+.doc-prose ol {
+  padding-left: 24px;
+}
+.doc-prose ul {
+  list-style: disc;
+}
+.doc-prose ol {
+  list-style: decimal;
+}
+.doc-prose li + li {
+  margin-top: 5px;
+}
+.doc-prose strong {
+  color: var(--white);
+  font-weight: 620;
+}
+.doc-prose article a {
+  color: var(--lime);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: #677d48;
+}
+.doc-prose code {
+  font: 0.85em/1.5 var(--mono);
+  color: #d8e6d3;
+  background: #1a211b;
+  border-radius: 3px;
+  padding: 0.13em 0.28em;
+  overflow-wrap: anywhere;
+}
+.doc-prose pre {
+  margin: 15px 0;
+  background: #131914;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--matrix);
+  border-radius: 4px;
+  padding: 15px;
+  overflow-x: auto;
+}
+.doc-prose pre code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  font-size: 12px;
+}
+.doc-table {
+  overflow-x: auto;
+  margin: 17px 0;
+}
+.doc-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.doc-table th,
+.doc-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.doc-table th {
+  color: var(--white);
+  background: var(--graphite);
+  font-weight: 500;
+}
+.doc-table td {
+  color: #bdc6be;
+}
+.doc-turn {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding-top: 22px;
+  gap: 15px;
+  justify-content: space-between;
+}
+.doc-turn a:only-child {
+  margin-left: auto;
+}
+.doc-missing {
+  margin-block: 65px;
+}
+.doc-prose h2,
+.doc-prose h3 {
+  scroll-margin-top: 14px;
+}
+@media (max-width: 730px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 25px;
+  }
+  .doc-aside {
+    position: static;
+  }
+  .doc-aside nav,
+  .doc-aside > .kicker {
+    display: none;
+  }
+  .doc-select {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 11px var(--mono);
+    color: var(--grey);
+  }
+  .doc-select select {
+    background: var(--graphite);
+    color: var(--white);
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    max-width: 100%;
+    flex: 1;
+  }
+  .doc-brand {
+    gap: 8px;
+  }
+  .doc-brand > span {
+    padding-left: 8px;
+    font-size: 9px;
+  }
+  .doc-prose p,
+  .doc-prose li {
+    font-size: 15px;
+  }
+  .doc-turn {
+    align-items: flex-start;
+  }
+}
+.doc-table:focus-visible,
+.doc-prose pre:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}

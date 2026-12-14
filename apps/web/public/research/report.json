@@ -1,0 +1,286 @@
+{
+  "dateLocal": "2026-12-10",
+  "machine": "Apple M5 Pro, arm64",
+  "solana": "Agave 4.4.2",
+  "sbfTools": "v1.58",
+  "rust": "1.100.1",
+  "plonky3": "0.8.0",
+  "profile": "sha3-384-v1",
+  "denominationsLamports": [
+    "10000000",
+    "100000000",
+    "1000000000",
+    "10000000000",
+    "100000000000"
+  ],
+  "requestedHeapBytes": 262144,
+  "requestedComputeUnits": 1400000,
+  "successfulOnchainWithdrawalsInBenchmark": 0,
+  "fixture": {
+    "damaged_proof_rejected": true,
+    "fixed_wire_bytes": 2383989,
+    "fixed_wire_native_peak_bytes": 6219111,
+    "fixed_wire_verify_ms": 12,
+    "fri_queries": 88,
+    "native_verify_additional_heap_peak_bytes": 6219111,
+    "profile": "sha3-384-v1",
+    "proof_bytes": 2382618,
+    "prove_ms": 177,
+    "public_digest_mutations_rejected": 5,
+    "trace_height": 1024,
+    "trace_width": 2633,
+    "tree_depth": 20,
+    "truncation_rejected": true,
+    "verify_ms": 11
+  },
+  "nativeRuns": [
+    {
+      "damaged_proof_rejected": true,
+      "fixed_wire_bytes": 2382981,
+      "fixed_wire_native_peak_bytes": 6218103,
+      "fixed_wire_verify_ms": 12,
+      "fri_queries": 88,
+      "native_verify_additional_heap_peak_bytes": 6218103,
+      "profile": "sha3-384-v1",
+      "proof_bytes": 2381336,
+      "prove_ms": 162,
+      "public_digest_mutations_rejected": 5,
+      "trace_height": 1024,
+      "trace_width": 2633,
+      "tree_depth": 20,
+      "truncation_rejected": true,
+      "verify_ms": 11
+    },
+    {
+      "damaged_proof_rejected": true,
+      "fixed_wire_bytes": 2382693,
+      "fixed_wire_native_peak_bytes": 6217815,
+      "fixed_wire_verify_ms": 12,
+      "fri_queries": 88,
+      "native_verify_additional_heap_peak_bytes": 6217815,
+      "profile": "sha3-384-v1",
+      "proof_bytes": 2381073,
+      "prove_ms": 158,
+      "public_digest_mutations_rejected": 5,
+      "trace_height": 1024,
+      "trace_width": 2633,
+      "tree_depth": 20,
+      "truncation_rejected": true,
+      "verify_ms": 12
+    },
+    {
+      "damaged_proof_rejected": true,
+      "fixed_wire_bytes": 2389893,
+      "fixed_wire_native_peak_bytes": 6225015,
+      "fixed_wire_verify_ms": 12,
+      "fri_queries": 88,
+      "native_verify_additional_heap_peak_bytes": 6225015,
+      "profile": "sha3-384-v1",
+      "proof_bytes": 2389533,
+      "prove_ms": 160,
+      "public_digest_mutations_rejected": 5,
+      "trace_height": 1024,
+      "trace_width": 2633,
+      "tree_depth": 20,
+      "truncation_rejected": true,
+      "verify_ms": 11
+    },
+    {
+      "damaged_proof_rejected": true,
+      "fixed_wire_bytes": 2385861,
+      "fixed_wire_native_peak_bytes": 6220983,
+      "fixed_wire_verify_ms": 12,
+      "fri_queries": 88,
+      "native_verify_additional_heap_peak_bytes": 6220983,
+      "profile": "sha3-384-v1",
+      "proof_bytes": 2384709,
+      "prove_ms": 160,
+      "public_digest_mutations_rejected": 5,
+      "trace_height": 1024,
+      "trace_width": 2633,
+      "tree_depth": 20,
+      "truncation_rejected": true,
+      "verify_ms": 11
+    },
+    {
+      "damaged_proof_rejected": true,
+      "fixed_wire_bytes": 2384181,
+      "fixed_wire_native_peak_bytes": 6219303,
+      "fixed_wire_verify_ms": 12,
+      "fri_queries": 88,
+      "native_verify_additional_heap_peak_bytes": 6219303,
+      "profile": "sha3-384-v1",
+      "proof_bytes": 2382804,
+      "prove_ms": 158,
+      "public_digest_mutations_rejected": 5,
+      "trace_height": 1024,
+      "trace_width": 2633,
+      "tree_depth": 20,
+      "truncation_rejected": true,
+      "verify_ms": 11
+    }
+  ],
+  "postcardSVM": {
+    "err": {
+      "InstructionError": [
+        2,
+        "ProgramFailedToComplete"
+      ]
+    },
+    "unitsConsumed": 925762,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY invoke [1]",
+      "Program log: Instruction: Verify",
+      "Program log: Starting withdrawal verifier",
+      "Program log: Error: memory allocation failed, out of memory",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY consumed 925406 of 1399700 compute units",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY failed: SBF program panicked"
+    ]
+  },
+  "fixedSVM": {
+    "err": {
+      "InstructionError": [
+        2,
+        "ProgramFailedToComplete"
+      ]
+    },
+    "unitsConsumed": 1400000,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY invoke [1]",
+      "Program log: Instruction: VerifyFixed",
+      "Program log: Starting withdrawal verifier",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY consumed 1399644 of 1399700 compute units",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY failed: exceeded CUs meter at BPF instruction"
+    ]
+  },
+  "narrowPermutationControl": {
+    "fri_queries": 88,
+    "height": 256,
+    "proof_bytes": 469847,
+    "prove_ms": 64,
+    "statement": "independent Poseidon2 permutations only",
+    "verify_ms": 2,
+    "width": 166
+  },
+  "narrowSVM": {
+    "err": {
+      "InstructionError": [
+        2,
+        "ProgramFailedToComplete"
+      ]
+    },
+    "unitsConsumed": 1400000,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY invoke [1]",
+      "Program log: Instruction: PermutationBench",
+      "Program log: Starting permutation benchmark",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY consumed 1399644 of 1399700 compute units",
+      "Program CLoNT3wzAjauaMJaM11fWZg2NTpC3wwmxJ7B9DzP8zLY failed: exceeded CUs meter at BPF instruction"
+    ]
+  },
+  "compiler": {
+    "frameLimitBytes": 4096,
+    "compilerDiagnostics": [
+      {
+        "air": "other",
+        "frameBytes": 9984
+      },
+      {
+        "air": "Keccak",
+        "frameBytes": 10752
+      },
+      {
+        "air": "Keccak",
+        "frameBytes": 8960
+      },
+      {
+        "air": "Keccak",
+        "frameBytes": 8896
+      },
+      {
+        "air": "Keccak",
+        "frameBytes": 10752
+      }
+    ]
+  },
+  "gatewayIntegration": {
+    "validator": "Agave local",
+    "indexCommitment": "finalized",
+    "signedProfileInstruction": true,
+    "indexedExactlyOnceAfterRestart": true,
+    "validPublicPacket": true,
+    "testedProofBytes": 2381629,
+    "rejectedMutations": 2,
+    "settlementEnabled": false
+  },
+  "files": {
+    "agave": "4.4.2",
+    "sbfBuilder": "cargo-build-sbf 4.5.0",
+    "platformTools": "v1.58",
+    "machine": "Apple M5 Pro",
+    "operatingSystem": "macOS 27.0.1 arm64",
+    "hash": "SHA-256",
+    "programELF": "fa5954d283188f33bcc6932144be00e5857add2d5041adf0b7bb64b8bbf8c8b7",
+    "publicInputs": "a23aef9d94797195f24af3eebc583dcf37cdbf40b115375a853346f60aaa9ca5",
+    "postcardProof": "81e0074f413525a491c0d3fac77aa7b5ba567364de3167f957b8b1bbada1c22d",
+    "fixedProof": "58f66f348e86cb246b3dfcbd9428de8ef9be7645cc07a204ca1e08cbd8a1adfd",
+    "permutationControlProof": "867ab795276791f5d2917c14c57b3ccba25bcea8f69694679b44ec520196a46d"
+  },
+  "browser": {
+    "browser": "desktop Chrome",
+    "proveMs": 2167,
+    "verifyMs": 21,
+    "proofBytes": 2384446,
+    "productionBrowserScenarios": 5,
+    "amountsTestedSOL": [
+      "0.01",
+      "0.1",
+      "1",
+      "10",
+      "100"
+    ],
+    "twoTabRaceSpendsCommitted": 1,
+    "reducedMotionMobile": true,
+    "accessibilityPagesChecked": [
+      "home",
+      "docs/benchmark"
+    ],
+    "developmentEntryPointVerified": true,
+    "externalHttpRequestsDuringDevWorkflow": 0
+  },
+  "liteSVM": {
+    "runtime": "LiteSVM",
+    "generatedClient": true,
+    "profileStatus": true,
+    "malformedInputsRejected": true,
+    "emptyProofRejected": true,
+    "statusComputeUnits": 624
+  },
+  "mollusk": {
+    "accountsUnchanged": true,
+    "emptyProof": 6001,
+    "invalidPublicLength": 6000,
+    "profileStatus": true,
+    "runtime": "Mollusk",
+    "statusComputeUnits": 324
+  },
+  "membershipFuzz": {
+    "target": "membership",
+    "seed": 2612550474,
+    "executions": 1500,
+    "maximumInputBytes": 129,
+    "peakRssMiB": 43
+  }
+}

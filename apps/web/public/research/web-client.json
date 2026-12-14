@@ -1,0 +1,8 @@
+{
+  "network": "Hurricash custom devnet",
+  "genesis": "4XQAUjjhU7P9SCKeiGVpfNb7e4VpQJNNiTzu7hQzES9b",
+  "program": "3Edyj3EozppRZYvXr7afHC89imkbn7k25j75RjpQuWzw",
+  "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "digestAlgorithm": "SHA3-384",
+  "releaseRpc": "https://hurri.cash/v1/web-release/rpc"
+}
