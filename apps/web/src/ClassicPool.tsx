@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Layers3, Shield } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { address } from '@solana/kit';
 import { bytesToHex, type PoolId } from '@hurricash/sdk';
@@ -414,6 +415,17 @@ export default function ClassicPool({ pin }: { pin: ClassicPin }) {
     <section className="pool-section" aria-busy={hasAmount && !snapshot && !chainError}>
       <div className="wrap split lab-grid">
         <div className="pool-copy">
+          <div className="pool-modes" role="group" aria-label="Pool mode">
+            <span aria-current="true">
+              <Layers3 size={16} aria-hidden="true" />
+              Classic
+            </span>
+            <button type="button" disabled>
+              <Shield size={16} aria-hidden="true" />
+              Shield
+              <span>Coming soon</span>
+            </button>
+          </div>
           <h1>
             SOL pools<span>.</span>
           </h1>
@@ -440,9 +452,8 @@ export default function ClassicPool({ pin }: { pin: ClassicPin }) {
             </div>
           </dl>
           <RpcConnection disabled={!!busy} />
-          <p className="field-note">
+          <p className="field-note cli-links">
             <a className="under-link" href={cliDownload} download>Download the CLI</a>
-            {' · '}
             <a className="under-link" href={cliDownload + '.sha256'}>SHA-256 checksum</a>
           </p>
         </div>

@@ -34,7 +34,7 @@ const navigation = [
   ['Documentation', '/docs'],
 ];
 
-function Header() {
+function Header({ home }: { home: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <header className="top">
@@ -47,6 +47,20 @@ function Header() {
             </Link>
           ))}
         </nav>
+        {home && (
+          <a
+            className="x-profile"
+            href="https://x.com/hurridotcash"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hurricash on X, @hurridotcash (opens in a new tab)"
+            title="@hurridotcash on X"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M18.9 2H22l-7.6 8.7L23.3 22h-7L10.8 15 4.6 22H1.5l7.8-8.9L.8 2H8l5 6.5L18.9 2Zm-1.1 18h1.9L7 3.9H5z" />
+            </svg>
+          </a>
+        )}
         <button
           className="menu icon-button"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -225,7 +239,7 @@ export function App() {
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <Header key={pathname} />
+      <Header key={pathname} home={pathname === '/'} />
       <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
