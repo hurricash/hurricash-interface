@@ -34,6 +34,28 @@ test('Shield is unavailable and cannot change Classic operations or the selected
   await expect(page.getByRole('button', { name: 'Withdraw', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('page headers share a visible X link on desktop and mobile', async ({ page }) => {
+  await page.route('https://**', route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/index.html', '/pool', '/pool?operation=withdraw', '/relayers', '/docs', '/docs/relayers', '/docs/missing', '/unknown']) {
+    await page.goto(path);
+    await page.keyboard.press('Escape');
+    const link = page.getByRole('link', { name: /Hurricash on X/ });
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', 'https://x.com/hurridotcash');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1280, 681, 481, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(link.locator('svg')).toBeVisible();
+      const header = page.locator('header.top');
+      expect(await header.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test('the home header links to the official X profile without sending a referrer', async ({ page, context }) => {
   const url = 'https://x.com/hurridotcash';
   const visits: (string | undefined)[] = [];

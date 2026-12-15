@@ -215,8 +215,7 @@ svg {
   gap: 11px;
   color: var(--lime);
 }
-.dash,
-.figure-line {
+.dash {
   width: 27px;
   height: 1px;
   display: inline-block;
@@ -354,61 +353,14 @@ h1 em {
 }
 .field {
   position: relative;
-  width: 102%;
-  margin-left: 2%;
-  align-self: center;
+  width: 112%;
+  margin: -38px 0 -38px -5%;
   isolation: isolate;
 }
 .field-inner {
   position: relative;
-  overflow: clip;
-  aspect-ratio: 1.48;
-  background-image:
-    linear-gradient(to right, #26382e45 1px, transparent 1px),
-    linear-gradient(to bottom, #26382e45 1px, transparent 1px);
-  background-size: 12.5% 16.666%;
-}
-.field-axes {
-  position: absolute;
-  inset: 50% -4% auto;
-  border-top: 1px dashed #48554885;
-}
-.field-axes:after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1px;
-  height: 220px;
-  transform: translateY(-50%);
-  border-left: 1px dashed #48554870;
-}
-.field-art {
-  position: absolute;
-  width: 100%;
-  height: 110%;
-  left: 0;
-  top: 21%;
-  object-fit: contain;
-  opacity: 0.46;
-  pointer-events: none;
-  animation: field-drift 20s ease-in-out infinite alternate;
-}
-@keyframes field-breathe {
-  from {
-    opacity: 0.33;
-  }
-  to {
-    opacity: 0.47;
-  }
-}
-@keyframes field-drift {
-  from {
-    transform: perspective(570px) rotateX(68deg) rotateZ(-20deg) scale(1.05);
-  }
-  to {
-    transform: perspective(570px) rotateX(68deg) rotateZ(-14deg) scale(1.08);
-  }
+  aspect-ratio: 1.18;
+  background: radial-gradient(ellipse closest-side, #7192430d, transparent);
 }
 .storm-sculpture {
   position: absolute;
@@ -419,58 +371,23 @@ h1 em {
 }
 .field-fallback {
   position: absolute;
-  inset: 15% 23%;
-  width: 54%;
-  height: 70%;
+  inset: 1.7% 6.25%;
+  width: 87.5%;
+  height: 96.6%;
   object-fit: contain;
+}
+.field-fallback.still {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translateY(1%) rotate(-2deg); }
+  to { transform: translateY(-1%) rotate(2deg); }
 }
 .field-inner:has(canvas[data-ready]) .field-fallback {
   visibility: hidden;
-}
-.cross {
-  position: absolute;
-  z-index: 2;
-  width: 9px;
-  height: 9px;
-}
-.cross:before,
-.cross:after {
-  content: '';
-  position: absolute;
-  inset: 4px 0;
-  background: #768570;
-}
-.cross:after {
-  transform: rotate(90deg);
-}
-.cross-nw {
-  top: -4px;
-  left: -4px;
-}
-.cross-ne {
-  top: -4px;
-  right: -4px;
-}
-.cross-sw {
-  bottom: -4px;
-  left: -4px;
-}
-.cross-se {
-  bottom: -4px;
-  right: -4px;
-}
-.field figcaption {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 9px var(--mono);
-  color: #95a094;
-  letter-spacing: 0.04em;
-  margin-top: 13px;
-}
-.figure-line {
-  width: 15px;
-  background: #62735f;
 }
 .icon-button {
   display: grid;
@@ -779,6 +696,14 @@ h2 > span,
 .note-files {
   background: #101411;
 }
+.operator-guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+}
+.operator-guides .under-link:first-child {
+  color: var(--lime);
+}
 .under-link {
   gap: 5px;
   font: 12px var(--mono);
@@ -1056,7 +981,7 @@ dialog[open] {
     height: 68px;
   }
   .field-inner {
-    aspect-ratio: 1.3;
+    aspect-ratio: 1;
   }
 }
 @media (min-width: 681px) and (max-width: 740px) {
@@ -1132,25 +1057,12 @@ dialog[open] {
     padding: 8px 15px;
   }
   .field {
-    width: 100%;
-    margin: 28px 0 0;
-    padding: 0 3px;
+    width: calc(100% + 30px);
+    margin: 4px -15px -6px;
   }
   .field-inner {
-    height: clamp(202px, 55vw, 290px);
+    height: clamp(270px, 78vw, 385px);
     aspect-ratio: auto;
-    background-size: 12.5% 25%;
-  }
-  .field-art {
-    height: 130%;
-    top: 12%;
-  }
-  .field-axes:after {
-    height: 120px;
-  }
-  .field figcaption {
-    font-size: 8px;
-    margin-top: 9px;
   }
   .split {
     grid-template-columns: 1fr;
@@ -1218,10 +1130,6 @@ dialog[open] {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .field-art {
-    animation: field-breathe 24s ease-in-out infinite alternate !important;
-    transform: perspective(570px) rotateX(68deg) rotateZ(-18deg) !important;
   }
 }
 .brand-intro {

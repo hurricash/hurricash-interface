@@ -14,20 +14,15 @@ const curves = [
 export const bladePath =
   'M' + start.join(' ') + curves.map((curve) => 'C' + curve.join(' ')).join('') + 'Z';
 
-type Point = readonly [number, number];
-export function bladeOutline(): Point[] {
-  const points: Point[] = [];
-  let from: Point = start;
-  for (const [cx, cy, dx, dy, endX, endY] of curves) {
-    for (let step = 0; step < 16; step++) {
-      const t = step / 16,
-        s = 1 - t;
-      points.push([
-        s ** 3 * from[0] + 3 * s * s * t * cx + 3 * s * t * t * dx + t ** 3 * endX,
-        s ** 3 * from[1] + 3 * s * s * t * cy + 3 * s * t * t * dy + t ** 3 * endY,
-      ]);
-    }
-    from = [endX, endY];
-  }
-  return points;
+// Evaluate either side of the original blade without flattening it to a polygon.
+export function bladePoint(segment: number): readonly [number, number] {
+  const i = Math.min(3, Math.floor(segment));
+  const [cx, cy, dx, dy, ex, ey] = curves[i];
+  const [x, y] = i === 0 ? start : curves[i - 1].slice(4);
+  const t = segment - i,
+    s = 1 - t;
+  return [
+    s ** 3 * x + 3 * s * s * t * cx + 3 * s * t * t * dx + t ** 3 * ex,
+    s ** 3 * y + 3 * s * s * t * cy + 3 * s * t * t * dy + t ** 3 * ey,
+  ];
 }

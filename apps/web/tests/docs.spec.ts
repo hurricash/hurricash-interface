@@ -28,6 +28,7 @@ test('all eight guides are accessible on desktop and fit a narrow screen', async
   for (const link of await nav.getByRole('link').all()) {
     await link.click();
     await expect(page.locator('#article h1')).toHaveCount(1);
+    await expect(page.getByRole('link', { name: /Hurricash on X/ })).toHaveAttribute('href', 'https://x.com/hurridotcash');
     await expect(page.locator('article a[href*=".md"]:not([href^="https"])')).toHaveCount(0);
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -36,6 +37,30 @@ test('all eight guides are accessible on desktop and fit a narrow screen', async
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     await page.setViewportSize({ width: 1280, height: 900 });
   }
+});
+
+test('a relayer can copy the exact agent handoff without a wallet', async ({ page, context }) => {
+  await page.route('https://**', route => route.abort());
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/relayers');
+  await page.getByRole('link', { name: 'Set up with an agent' }).click();
+  await expect(page).toHaveURL(/\/docs\/relayers#set-up-with-an-agent$/);
+  const copy = page.getByRole('button', { name: 'Copy agent prompt' });
+  await expect(copy).toBeInViewport();
+  const message = await page.locator('.agent-prompt p').innerText();
+  for (const file of ['AGENT.md', 'SKILL.md']) {
+    const link = page.getByRole('link', { name: file, exact: true });
+    await expect(link).toHaveAttribute('href', 'https://hurri.cash/downloads/hurricash-relayer-1.0.0-' + file);
+    if (file === 'AGENT.md') expect(message).toContain(await link.getAttribute('href'));
+  }
+  await copy.click();
+  await expect(page.locator('.agent-prompt [role=status]')).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(message);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.click();
+  await expect(page.locator('.agent-prompt [role=status]')).toHaveText('Select and copy the message above.');
+  await expect(page.locator('.agent-prompt p')).toHaveText(message);
 });
 
 test('the retired design guide has no public route or navigation entry', async ({ page }) => {

@@ -307,9 +307,14 @@ export function Relayers() {
                 for transaction fees. Keep its private key on your server.
               </p>
             )}
-            <Link className="under-link" to="/docs/relayers">
-              Operator guide <ArrowUpRight size={15} />
-            </Link>
+            <div className="operator-guides">
+              <Link className="under-link" to="/docs/relayers#set-up-with-an-agent">
+                Set up with an agent <ArrowUpRight size={15} />
+              </Link>
+              <Link className="under-link" to="/docs/relayers">
+                Operator guide <ArrowUpRight size={15} />
+              </Link>
+            </div>
           </div>
           <div className="console">
             <div className="console-inner">

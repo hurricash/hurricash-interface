@@ -3,7 +3,7 @@ import { bladePath, headline, positioning } from './brandGeometry';
 
 const seenKey = 'hurricash-opening-v1';
 
-export function BrandIntro() {
+export function BrandIntro({ onReveal }: { onReveal: () => void }) {
   const [visible, setVisible] = useState(() => {
     if (location.hash) return false;
     try {
@@ -13,7 +13,10 @@ export function BrandIntro() {
     }
   });
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {
+      onReveal();
+      return;
+    }
     try {
       sessionStorage.setItem(seenKey, 'seen');
     } catch {
@@ -22,18 +25,20 @@ export function BrandIntro() {
     const finish = () => setVisible(false);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timeout = window.setTimeout(finish, reduced ? 950 : 3600);
+    const reveal = window.setTimeout(onReveal, reduced ? 0 : 2990);
     window.addEventListener('keydown', finish);
     window.addEventListener('pointerdown', finish, { passive: true });
     window.addEventListener('wheel', finish, { passive: true });
     window.addEventListener('pagehide', finish);
     return () => {
       clearTimeout(timeout);
+      clearTimeout(reveal);
       window.removeEventListener('keydown', finish);
       window.removeEventListener('pointerdown', finish);
       window.removeEventListener('wheel', finish);
       window.removeEventListener('pagehide', finish);
     };
-  }, [visible]);
+  }, [visible, onReveal]);
   if (!visible) return null;
   return (
     <div className="brand-intro" aria-hidden="true">

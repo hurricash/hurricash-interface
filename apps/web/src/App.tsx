@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { poolPath, relayersPath } from './pool-link';
 import { BrandIntro } from './BrandIntro';
@@ -34,7 +34,24 @@ const navigation = [
   ['Documentation', '/docs'],
 ];
 
-function Header({ home }: { home: boolean }) {
+export function XProfileLink() {
+  return (
+    <a
+      className="x-profile"
+      href="https://x.com/hurridotcash"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hurricash on X, @hurridotcash (opens in a new tab)"
+      title="@hurridotcash on X"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M18.9 2H22l-7.6 8.7L23.3 22h-7L10.8 15 4.6 22H1.5l7.8-8.9L.8 2H8l5 6.5L18.9 2Zm-1.1 18h1.9L7 3.9H5z" />
+      </svg>
+    </a>
+  );
+}
+
+export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="top">
@@ -47,20 +64,7 @@ function Header({ home }: { home: boolean }) {
             </Link>
           ))}
         </nav>
-        {home && (
-          <a
-            className="x-profile"
-            href="https://x.com/hurridotcash"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Hurricash on X, @hurridotcash (opens in a new tab)"
-            title="@hurridotcash on X"
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M18.9 2H22l-7.6 8.7L23.3 22h-7L10.8 15 4.6 22H1.5l7.8-8.9L.8 2H8l5 6.5L18.9 2Zm-1.1 18h1.9L7 3.9H5z" />
-            </svg>
-          </a>
-        )}
+        <XProfileLink />
         <button
           className="menu icon-button"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -92,7 +96,7 @@ function Header({ home }: { home: boolean }) {
   );
 }
 
-function Hero() {
+function Hero({ revealed }: { revealed: boolean }) {
   return (
     <section className="hero">
       <div className="wrap hero-grid">
@@ -112,7 +116,7 @@ function Hero() {
             </a>
           </div>
         </div>
-        <StormField />
+        <StormField revealed={revealed} />
       </div>
     </section>
   );
@@ -215,10 +219,12 @@ function NoteFiles() {
 }
 
 export function Home() {
+  const [revealed, setRevealed] = useState(false);
+  const reveal = useCallback(() => setRevealed(true), []);
   return (
     <>
-      <BrandIntro />
-      <Hero />
+      <BrandIntro onReveal={reveal} />
+      <Hero revealed={revealed} />
       <HowItWorks />
       <NoteFiles />
     </>
@@ -239,7 +245,7 @@ export function App() {
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <Header key={pathname} home={pathname === '/'} />
+      <Header key={pathname} />
       <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>

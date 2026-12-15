@@ -1,11 +1,11 @@
 import { poolPath } from './pool-link';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
-import { Brand } from './App';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Copy } from 'lucide-react';
+import { Brand, XProfileLink } from './App';
 import './docs.css';
 
 const pages = [
@@ -43,6 +43,53 @@ function ArticleLink({ href, children }: { href?: string; children?: ReactNode }
   }
   return <a href={target}>{children}</a>;
 }
+function AgentPrompt({ text }: { text: string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
+  useEffect(() => {
+    if (status !== 'copied') return;
+    const timer = window.setTimeout(() => setStatus('idle'), 3000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('copied');
+    } catch {
+      setStatus('manual');
+    }
+  }
+  return (
+    <div className="agent-prompt">
+      <p>{text}</p>
+      <button type="button" className="button primary" onClick={copy}>
+        {status === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+        Copy agent prompt
+      </button>
+      <span role="status">
+        {status === 'copied' && 'Copied'}
+        {status === 'manual' && 'Select and copy the message above.'}
+      </span>
+    </div>
+  );
+}
+
+function DocsHeader() {
+  return (
+    <header className="top">
+      <div className="wrap mast doc-mast">
+        <div className="doc-brand">
+          <Brand />
+          <span>Documentation</span>
+        </div>
+        <Link className="back-lab" to={poolPath}>
+          Open pools <ArrowUpRight size={15} />
+        </Link>
+        <XProfileLink />
+      </div>
+    </header>
+  );
+}
+
 export default function Docs() {
   const slug = (useParams()['*'] ?? '').replace(/\/$/, '');
   const navigate = useNavigate();
@@ -53,29 +100,22 @@ export default function Docs() {
   }, [item]);
   if (!item)
     return (
-      <main className="wrap doc-missing" tabIndex={-1}>
-        <h1>Page not found.</h1>
-        <Link className="under-link" to="/docs">
-          Back to documentation <ArrowRight size={16} />
-        </Link>
-      </main>
+      <>
+        <DocsHeader />
+        <main className="wrap doc-missing" tabIndex={-1}>
+          <h1>Page not found.</h1>
+          <Link className="under-link" to="/docs">
+            Back to documentation <ArrowRight size={16} />
+          </Link>
+        </main>
+      </>
     );
   return (
     <div>
       <a className="skip" href="#article">
         Skip to article
       </a>
-      <header className="top">
-        <div className="wrap mast">
-          <div className="doc-brand">
-            <Brand href="/" />
-            <span>Documentation</span>
-          </div>
-          <Link className="back-lab" to={poolPath}>
-            Open pools <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </header>
+      <DocsHeader />
       <div className="wrap doc-layout">
         <aside className="doc-aside">
           <div className="kicker">
@@ -107,7 +147,16 @@ export default function Docs() {
               rehypePlugins={[rehypeSlug]}
               components={{
                 a: ArticleLink,
-                pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
+                pre: ({ node, children }) => {
+                  const code = node?.children[0];
+                  if (code?.type === 'element' && code.tagName === 'code') {
+                    const classes = code.properties.className;
+                    const content = code.children[0];
+                    if (Array.isArray(classes) && classes.includes('language-agent') && content?.type === 'text')
+                      return <AgentPrompt text={content.value.trim()} />;
+                  }
+                  return <pre tabIndex={0}>{children}</pre>;
+                },
                 table: ({ children }) => (
                   <div className="doc-table" tabIndex={0}>
                     <table>{children}</table>

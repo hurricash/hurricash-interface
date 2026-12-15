@@ -7,18 +7,21 @@ import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './style.css';
-import { App, Home } from './App';
+import { App, Header, Home } from './App';
 import { WalletProvider } from './wallet';
 
 function RouteError() {
   return (
-    <main className="wrap doc-missing" role="alert">
-      <h1>Hurricash could not open this page.</h1>
-      <p>Reload to request a fresh copy of the application.</p>
-      <button className="button primary" onClick={() => location.reload()}>
-        Reload page
-      </button>
-    </main>
+    <>
+      <Header />
+      <main className="wrap doc-missing" role="alert">
+        <h1>Hurricash could not open this page.</h1>
+        <p>Reload to request a fresh copy of the application.</p>
+        <button className="button primary" onClick={() => location.reload()}>
+          Reload page
+        </button>
+      </main>
+    </>
   );
 }
 
@@ -46,12 +49,15 @@ function TransactionRoutes() {
 
 function MissingPage() {
   return (
-    <main className="wrap doc-missing" tabIndex={-1}>
-      <h1>Page not found.</h1>
-      <Link className="under-link" to="/">
-        Return home
-      </Link>
-    </main>
+    <>
+      <Header />
+      <main className="wrap doc-missing" tabIndex={-1}>
+        <h1>Page not found.</h1>
+        <Link className="under-link" to="/">
+          Return home
+        </Link>
+      </main>
+    </>
   );
 }
 
